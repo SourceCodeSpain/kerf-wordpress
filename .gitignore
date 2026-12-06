@@ -1,0 +1,3 @@
+node_modules/
+# What kerf build writes: the themes WordPress loads.
+*/wp-content/

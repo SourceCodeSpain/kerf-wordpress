@@ -1,0 +1,40 @@
+name: Test
+
+# Builds both starter themes with Kerf's main branch, so a Kerf change that
+# breaks WordPress shows up before it's released, and runs them in the latest
+# WordPress. Weekly too, to catch a new WordPress.
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  wordpress:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/checkout@v7
+        with:
+          repository: SourceCodeSpain/kerf
+          path: kerf
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Build Kerf from main
+        working-directory: kerf
+        run: npm ci && npm run build
+
+      - run: npm ci
+      - run: npm install --no-save ./kerf
+      - run: npx playwright install --with-deps chromium
+      - run: npm test

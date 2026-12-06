@@ -1,0 +1,13 @@
+{
+  "name": "kerf-wordpress",
+  "private": true,
+  "description": "Starter themes for WordPress, classic and block, styled with Kerf, and a test that runs them in a real WordPress.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node test/run.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.57.0"
+  }
+}
