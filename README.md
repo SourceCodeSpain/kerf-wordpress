@@ -95,6 +95,10 @@ npm test                              # KEEP=1 npm test leaves WordPress running
 
 CI runs it against Kerf's main branch on every push and every week, so changes to Kerf or a new WordPress that break a theme show up here.
 
+## Follow
+
+Kerf is on [Facebook](https://www.facebook.com/kerfcss) and [LinkedIn](https://www.linkedin.com/showcase/kerfcss). Every release, and what changed in it, is in the [changelog](https://kerfcss.dev/docs/changelog/).
+
 ## License
 
 MIT
